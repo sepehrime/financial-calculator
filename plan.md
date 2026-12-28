@@ -4,7 +4,7 @@
 
 **Pace:** one step per day, or faster or slower as you like. Each step leaves you with something that works.
 
-**Current step:** Step 1, not started
+**Current step:** Step 2, not started
 
 ## How each step ends
 
@@ -29,28 +29,36 @@ A step is done when all four of these have happened, in order:
 
 ## Before we start
 
-- [ ] Agree on this plan
-- [ ] Choose a repo name (suggested: `financial-calculator`)
-- [ ] Choose public or private (GitHub Pages on a free account needs public)
-- [ ] Create the empty repo on GitHub
-- [ ] Connect GitHub to Claude
+All done by Jay on 2026-12-28.
+
+- [x] Agree on this plan, without the "Your turn" items
+- [x] Choose a repo name: `financial-calculator`
+- [x] Choose public or private: public, so GitHub Pages is free
+- [x] Create the repo on GitHub and link the local folder to it
+- [x] Push the first commit: `First draft` (`CLAUDE.md` and `plan.md`)
+- [x] Connect GitHub to Claude, with permission to push
+- [x] Choose the commit author: Jay, with GitHub's private email address
 
 ## Step 1: Foundation
 
 **Why first:** with tests and the repo in place, every later step can be checked and saved the same way.
 
-- [ ] Add `CLAUDE.md`, `plan.md`, `README.md` and `.gitignore`
-- [ ] Add `package.json` with the `npm test` command
-- [ ] Create `index.html` with a header, a tab for each calculator and a "not financial advice" note
-- [ ] Add basic styling that works on phones
-- [ ] Add money and percent formatting helpers, with tests
-- [ ] Add a GitHub Actions workflow that runs the tests on every push
+- [x] Add `CLAUDE.md`, `plan.md`, `README.md` and `.gitignore`
+- [x] Add `package.json` with the `npm test` command
+- [x] Create `index.html` with a header, a tab for each calculator and a "not financial advice" note
+- [x] Add basic styling that works on phones
+- [x] Add money and percent formatting helpers, with tests
+- [x] Add a GitHub Actions workflow that runs the tests on every push
 
 **Try it:** open the page, switch tabs and run `npm test`.
 
-- [ ] Explained
-- [ ] Approved
-- [ ] Committed: `Step 1: Set up project foundation`
+- [x] Explained
+- [x] Approved
+- [x] Committed: `Step 1: Set up project foundation`
+
+After the commit:
+
+- [ ] Turn on GitHub Pages, so each step can be tried on a phone
 
 ## Step 2: Savings growth
 
@@ -149,7 +157,7 @@ A step is done when all four of these have happened, in order:
 
 After the commit, with your OK:
 
-- [ ] Turn on GitHub Pages and check the live site
+- [ ] Check the live site
 - [ ] Tag version `v1.0.0`
 
 ## Later ideas
@@ -167,3 +175,9 @@ Not part of the 7 steps. New ideas go here so the current step stays small.
 |---|---|---|
 | Plan | Web page in plain JavaScript | Easy to share, nothing to install, every line can be explained |
 | Plan | Everything runs in the browser | Financial inputs stay private |
+| Plan | Claude writes all the code | Jay chose to drop the "Your turn" items |
+| 1 | Always show cents | Columns line up, and results can be checked to the cent |
+| 1 | US dollars and US number format | One currency keeps the first version simple |
+| 1 | Fonts already on the device | Loads fast and contacts no other website |
+| 1 | Turn on GitHub Pages now instead of in Step 7 | Jay can test each step without a laptop |
+| 1 | The open tab is kept in the page address | A refresh or bookmark returns to the same calculator |

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Calculator</title>
+  <meta name="description" content="Work out savings growth, loan payments, credit card payoff and retirement savings. Everything stays in your browser.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>Financial Calculator</h1>
+      <p>See what saving, borrowing and paying off debt add up to. Your numbers never leave this device.</p>
+    </header>
+
+    <main>
+      <div class="tabs" role="tablist" aria-label="Calculators">
+        <button class="tab" type="button" role="tab" id="tab-savings" aria-controls="savings" aria-selected="true">Savings</button>
+        <button class="tab" type="button" role="tab" id="tab-loans" aria-controls="loans" aria-selected="false" tabindex="-1">Loans</button>
+        <button class="tab" type="button" role="tab" id="tab-credit-card" aria-controls="credit-card" aria-selected="false" tabindex="-1">Credit card</button>
+        <button class="tab" type="button" role="tab" id="tab-retirement" aria-controls="retirement" aria-selected="false" tabindex="-1">Retirement</button>
+      </div>
+
+      <section class="sheet" role="tabpanel" id="savings" aria-labelledby="tab-savings" tabindex="0">
+        <h2>Savings growth</h2>
+        <p>How much will my savings be worth if I add to them every month?</p>
+        <p class="not-ready">This calculator isn't ready yet.</p>
+      </section>
+
+      <section class="sheet" role="tabpanel" id="loans" aria-labelledby="tab-loans" tabindex="0" hidden>
+        <h2>Loans and mortgages</h2>
+        <p>What will I pay each month, and how much of it is interest?</p>
+        <p class="not-ready">This calculator isn't ready yet.</p>
+      </section>
+
+      <section class="sheet" role="tabpanel" id="credit-card" aria-labelledby="tab-credit-card" tabindex="0" hidden>
+        <h2>Credit card payoff</h2>
+        <p>When will my card be paid off, and what do I save by paying more?</p>
+        <p class="not-ready">This calculator isn't ready yet.</p>
+      </section>
+
+      <section class="sheet" role="tabpanel" id="retirement" aria-labelledby="tab-retirement" tabindex="0" hidden>
+        <h2>Retirement</h2>
+        <p>How much could I have when I retire, and what will it buy in today's money?</p>
+        <p class="not-ready">This calculator isn't ready yet.</p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p><strong>Not financial advice.</strong> Results are estimates to help you learn and compare. Check with a lender or adviser before making a decision.</p>
+    </footer>
+  </div>
+</body>
+</html>

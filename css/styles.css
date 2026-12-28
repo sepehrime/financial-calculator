@@ -1,0 +1,127 @@
+/* Look: a sheet of green accounting paper behind index tabs. */
+
+:root {
+  --desk: #cfe0d6;
+  --sheet: #fbfefc;
+  --rule: #b9d3c5;
+  --ink: #17352a;
+  --ink-soft: #43604f;
+  --focus: #1f4fd1;
+  --row: 2rem; /* spacing of the ruled lines; text sits on the same grid */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1.0625rem/1.5 "Avenir Next", Avenir, "Segoe UI", "Noto Sans", sans-serif;
+  /* Digits of equal width, so columns of money line up */
+  font-variant-numeric: tabular-nums;
+}
+
+.page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+.page-header p {
+  max-width: 34rem;
+  margin: 0.5rem 0 2rem;
+}
+
+/* Accountants draw a double line under a final total */
+h1 {
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 0.15em;
+  border-bottom: 5px double currentColor;
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tab {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: #b9d3c5;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: #dcebe2;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--sheet);
+  font-weight: 700;
+}
+
+.sheet {
+  min-height: calc(var(--row) * 9);
+  padding: var(--row) 1.5rem;
+  background:
+    repeating-linear-gradient(
+      transparent 0 calc(var(--row) - 1px),
+      var(--rule) calc(var(--row) - 1px) var(--row)
+    )
+    var(--sheet);
+  line-height: var(--row);
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: var(--row);
+}
+
+.sheet p {
+  margin: 0;
+}
+
+.sheet .not-ready {
+  margin-top: var(--row);
+  color: var(--ink-soft);
+}
+
+.page-footer {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 30rem) {
+  .tab {
+    font-size: 0.8125rem;
+  }
+
+  .sheet {
+    padding-inline: 1rem;
+  }
+}

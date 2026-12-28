@@ -1,0 +1,13 @@
+{
+  "name": "financial-calculator",
+  "version": "0.1.0",
+  "description": "Savings, loan, credit card and retirement calculators that run in your browser",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
