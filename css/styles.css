@@ -1,13 +1,17 @@
 /* Look: a sheet of blue-ruled accounting paper behind index tabs. */
 
 :root {
-  --desk: #c9dcf2;
-  --sheet: #fbfdff;
-  --rule: #aecbea;
-  --tab-hover: #dbe8f7;
-  --ink: #12305a;
-  --ink-soft: #3f5878;
-  --focus: #a83c00; /* orange, so it stands out against the blue */
+  --desk: #117aca;
+  --on-desk: #ffffff;
+  --tab: #0a5590;
+  --tab-hover: #084878;
+  --sheet: #ffffff;
+  --rule: #cde4f5;
+  --ink: #14293a;
+  --ink-soft: #46596a;
+  --heading: #0a5590;
+  --focus: #ffd84d; /* yellow, so it stands out against the blue */
+  --focus-on-sheet: #117aca;
   --row: 2rem; /* spacing of the ruled lines; text sits on the same grid */
 }
 
@@ -18,7 +22,7 @@
 body {
   margin: 0;
   background: var(--desk);
-  color: var(--ink);
+  color: var(--on-desk);
   font: 1.0625rem/1.5 "Avenir Next", Avenir, "Segoe UI", "Noto Sans", sans-serif;
   /* Digits of equal width, so columns of money line up */
   font-variant-numeric: tabular-nums;
@@ -56,11 +60,10 @@ h1 {
   flex: 1;
   min-height: 2.75rem;
   padding: 0.5rem 0.25rem;
-  border: 1px solid var(--rule);
-  border-bottom: 0;
+  border: 0;
   border-radius: 0.5rem 0.5rem 0 0;
-  background: var(--rule);
-  color: var(--ink);
+  background: var(--tab);
+  color: var(--on-desk);
   font: inherit;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -72,6 +75,7 @@ h1 {
 
 .tab[aria-selected="true"] {
   background: var(--sheet);
+  color: var(--heading);
   font-weight: 700;
 }
 
@@ -84,6 +88,7 @@ h1 {
       var(--rule) calc(var(--row) - 1px) var(--row)
     )
     var(--sheet);
+  color: var(--ink);
   line-height: var(--row);
 }
 
@@ -93,6 +98,7 @@ h1 {
 
 .sheet h2 {
   margin: 0;
+  color: var(--heading);
   font-size: 1.5rem;
   line-height: var(--row);
 }
@@ -115,6 +121,10 @@ h1 {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+.sheet :focus-visible {
+  outline-color: var(--focus-on-sheet);
 }
 
 @media (max-width: 30rem) {

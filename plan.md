@@ -180,5 +180,5 @@ Not part of the 7 steps. New ideas go here so the current step stays small.
 | 1 | US dollars and US number format | One currency keeps the first version simple |
 | 1 | Fonts already on the device | Loads fast and contacts no other website |
 | 1 | Turn on GitHub Pages now instead of in Step 7 | Jay can test each step without a laptop |
-| 1 | Blue color theme | Jay's choice, replacing the original green |
+| 1 | Strong blue theme (`#117aca`) with a white sheet | Jay's choice; the first, paler blue looked purple |
 | 1 | The open tab is kept in the page address | A refresh or bookmark returns to the same calculator |
