@@ -58,7 +58,7 @@ All done by Jay on 2026-12-28.
 
 After the commit:
 
-- [ ] Turn on GitHub Pages, so each step can be tried on a phone
+- [x] Turn on GitHub Pages, so each step can be tried on a phone
 
 ## Step 2: Savings growth
 
@@ -180,4 +180,5 @@ Not part of the 7 steps. New ideas go here so the current step stays small.
 | 1 | US dollars and US number format | One currency keeps the first version simple |
 | 1 | Fonts already on the device | Loads fast and contacts no other website |
 | 1 | Turn on GitHub Pages now instead of in Step 7 | Jay can test each step without a laptop |
+| 1 | Blue color theme | Jay's choice, replacing the original green |
 | 1 | The open tab is kept in the page address | A refresh or bookmark returns to the same calculator |

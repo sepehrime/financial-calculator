@@ -1,12 +1,13 @@
-/* Look: a sheet of green accounting paper behind index tabs. */
+/* Look: a sheet of blue-ruled accounting paper behind index tabs. */
 
 :root {
-  --desk: #cfe0d6;
-  --sheet: #fbfefc;
-  --rule: #b9d3c5;
-  --ink: #17352a;
-  --ink-soft: #43604f;
-  --focus: #1f4fd1;
+  --desk: #c9dcf2;
+  --sheet: #fbfdff;
+  --rule: #aecbea;
+  --tab-hover: #dbe8f7;
+  --ink: #12305a;
+  --ink-soft: #3f5878;
+  --focus: #a83c00; /* orange, so it stands out against the blue */
   --row: 2rem; /* spacing of the ruled lines; text sits on the same grid */
 }
 
@@ -58,7 +59,7 @@ h1 {
   border: 1px solid var(--rule);
   border-bottom: 0;
   border-radius: 0.5rem 0.5rem 0 0;
-  background: #b9d3c5;
+  background: var(--rule);
   color: var(--ink);
   font: inherit;
   font-size: 0.9375rem;
@@ -66,7 +67,7 @@ h1 {
 }
 
 .tab:hover {
-  background: #dcebe2;
+  background: var(--tab-hover);
 }
 
 .tab[aria-selected="true"] {
