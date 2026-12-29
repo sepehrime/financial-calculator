@@ -2,7 +2,9 @@
 
 A web page for working out savings growth, loan payments, credit card payoff and retirement savings. It runs entirely in your browser, so the numbers you type never leave your device.
 
-**Status:** in progress. The page and tests are in place, and the calculators are being added one at a time. See [plan.md](plan.md).
+**Try it:** <https://sepehrime.github.io/financial-calculator/>
+
+**Status:** in progress. The savings calculator works, and the others are being added one at a time. See [plan.md](plan.md).
 
 ## Run it
 

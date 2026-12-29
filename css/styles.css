@@ -10,6 +10,8 @@
   --ink: #14293a;
   --ink-soft: #46596a;
   --heading: #0a5590;
+  --input-border: #6b7f90;
+  --error: #b3261e;
   --focus: #ffd84d; /* yellow, so it stands out against the blue */
   --focus-on-sheet: #117aca;
   --row: 2rem; /* spacing of the ruled lines; text sits on the same grid */
@@ -82,13 +84,16 @@ h1 {
 .sheet {
   min-height: calc(var(--row) * 9);
   padding: var(--row) 1.5rem;
-  background:
-    repeating-linear-gradient(
-      transparent 0 calc(var(--row) - 1px),
-      var(--rule) calc(var(--row) - 1px) var(--row)
-    )
-    var(--sheet);
+  background: var(--sheet);
   color: var(--ink);
+}
+
+/* Blank ruled paper, for calculators that aren't built yet */
+.ruled {
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(var(--row) - 1px),
+    var(--rule) calc(var(--row) - 1px) var(--row)
+  );
   line-height: var(--row);
 }
 
@@ -112,6 +117,122 @@ h1 {
   color: var(--ink-soft);
 }
 
+.calculator {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 2rem 3rem;
+  margin-top: 1.5rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.calculator h3 {
+  margin: 0 0 0.5rem;
+  color: var(--heading);
+  font-size: 1.125rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--input-border);
+  border-radius: 0.25rem;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: inherit;
+}
+
+.field input[aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+
+.field .field-error {
+  color: var(--error);
+  font-size: 0.9375rem;
+}
+
+.field .field-error:not(:empty) {
+  margin-top: 0.5rem;
+}
+
+/* Laid out like a sum on paper, with the total double-underlined */
+.sum {
+  margin: 0;
+}
+
+.sum div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 0.5rem 0;
+}
+
+.sum dd {
+  margin: 0 0 0 auto;
+}
+
+.sum .total {
+  border-top: 1px solid var(--ink);
+  font-weight: 700;
+}
+
+.sum .total dd {
+  border-bottom: 5px double currentColor;
+  color: var(--heading);
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.375rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+thead th {
+  border-bottom-color: var(--ink);
+  font-weight: 700;
+}
+
+.sheet .note {
+  max-width: 40rem;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
 .page-footer {
   max-width: 38rem;
   margin-top: 1.5rem;
@@ -127,6 +248,12 @@ h1 {
   outline-color: var(--focus-on-sheet);
 }
 
+@media (max-width: 40rem) {
+  .calculator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 30rem) {
   .tab {
     font-size: 0.8125rem;
@@ -134,5 +261,14 @@ h1 {
 
   .sheet {
     padding-inline: 1rem;
+  }
+
+  table {
+    font-size: 0.8125rem;
+  }
+
+  th,
+  td {
+    padding-inline: 0.25rem 0;
   }
 }

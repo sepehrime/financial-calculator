@@ -27,22 +27,79 @@
       <section class="sheet" role="tabpanel" id="savings" aria-labelledby="tab-savings" tabindex="0">
         <h2>Savings growth</h2>
         <p>How much will my savings be worth if I add to them every month?</p>
-        <p class="not-ready">This calculator isn't ready yet.</p>
+
+        <div class="calculator">
+          <form novalidate>
+            <div class="field">
+              <label for="savings-start">Starting amount ($)</label>
+              <input id="savings-start" name="startingAmount" type="text" inputmode="decimal" autocomplete="off" value="10,000" aria-describedby="savings-start-error">
+              <p class="field-error" id="savings-start-error"></p>
+            </div>
+            <div class="field">
+              <label for="savings-monthly">Added each month ($)</label>
+              <input id="savings-monthly" name="monthlyContribution" type="text" inputmode="decimal" autocomplete="off" value="200" aria-describedby="savings-monthly-error">
+              <p class="field-error" id="savings-monthly-error"></p>
+            </div>
+            <div class="field">
+              <label for="savings-rate">Yearly interest rate (%)</label>
+              <input id="savings-rate" name="annualRate" type="text" inputmode="decimal" autocomplete="off" value="5" aria-describedby="savings-rate-error">
+              <p class="field-error" id="savings-rate-error"></p>
+            </div>
+            <div class="field">
+              <label for="savings-years">Number of years</label>
+              <input id="savings-years" name="years" type="text" inputmode="numeric" autocomplete="off" value="10" aria-describedby="savings-years-error">
+              <p class="field-error" id="savings-years-error"></p>
+            </div>
+          </form>
+
+          <div>
+            <p data-fix-inputs hidden>Fix the marked fields to see your result.</p>
+            <div data-results>
+              <h3 data-show="heading"></h3>
+              <dl class="sum">
+                <div><dt>Starting amount</dt><dd data-show="startingAmount"></dd></div>
+                <div><dt>Monthly additions</dt><dd data-show="contributions"></dd></div>
+                <div><dt>Interest earned</dt><dd data-show="interest"></dd></div>
+                <div class="total"><dt>You would have</dt><dd data-show="balance" aria-live="polite"></dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="wide" data-results>
+            <h3>Year by year</h3>
+            <div class="table-scroll" role="region" aria-label="Savings year by year" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Year</th>
+                    <th scope="col">You put in</th>
+                    <th scope="col">Interest</th>
+                    <th scope="col">Balance</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="note">All amounts are running totals.</p>
+          </div>
+        </div>
+
+        <p class="note">Interest is added monthly at one-twelfth of the yearly rate, and your additions go in at the end of each month. The rate stays the same throughout. Taxes, fees and inflation are not included. The numbers shown at first are only an example.</p>
       </section>
 
-      <section class="sheet" role="tabpanel" id="loans" aria-labelledby="tab-loans" tabindex="0" hidden>
+      <section class="sheet ruled" role="tabpanel" id="loans" aria-labelledby="tab-loans" tabindex="0" hidden>
         <h2>Loans and mortgages</h2>
         <p>What will I pay each month, and how much of it is interest?</p>
         <p class="not-ready">This calculator isn't ready yet.</p>
       </section>
 
-      <section class="sheet" role="tabpanel" id="credit-card" aria-labelledby="tab-credit-card" tabindex="0" hidden>
+      <section class="sheet ruled" role="tabpanel" id="credit-card" aria-labelledby="tab-credit-card" tabindex="0" hidden>
         <h2>Credit card payoff</h2>
         <p>When will my card be paid off, and what do I save by paying more?</p>
         <p class="not-ready">This calculator isn't ready yet.</p>
       </section>
 
-      <section class="sheet" role="tabpanel" id="retirement" aria-labelledby="tab-retirement" tabindex="0" hidden>
+      <section class="sheet ruled" role="tabpanel" id="retirement" aria-labelledby="tab-retirement" tabindex="0" hidden>
         <h2>Retirement</h2>
         <p>How much could I have when I retire, and what will it buy in today's money?</p>
         <p class="not-ready">This calculator isn't ready yet.</p>

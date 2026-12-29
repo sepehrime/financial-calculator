@@ -4,7 +4,7 @@
 
 **Pace:** one step per day, or faster or slower as you like. Each step leaves you with something that works.
 
-**Current step:** Step 2, not started
+**Current step:** Step 3, not started
 
 ## How each step ends
 
@@ -64,18 +64,18 @@ After the commit:
 
 **You will learn:** compound interest, which the other calculators build on.
 
-- [ ] Growth of a starting amount
-- [ ] Growth of regular monthly contributions
-- [ ] Total put in compared with interest earned
-- [ ] Year-by-year table
-- [ ] Input checks with helpful messages
-- [ ] Tests, including a 0% rate
+- [x] Growth of a starting amount
+- [x] Growth of regular monthly contributions
+- [x] Total put in compared with interest earned
+- [x] Year-by-year table
+- [x] Input checks with helpful messages
+- [x] Tests, including a 0% rate
 
 **Try it:** $10,000 at 5% for 10 years with no contributions gives $16,470.09.
 
-- [ ] Explained
-- [ ] Approved
-- [ ] Committed: `Step 2: Add savings growth calculator`
+- [x] Explained
+- [x] Approved
+- [x] Committed: `Step 2: Add savings growth calculator`
 
 ## Step 3: Loans and mortgages
 
@@ -182,3 +182,7 @@ Not part of the 7 steps. New ideas go here so the current step stays small.
 | 1 | Turn on GitHub Pages now instead of in Step 7 | Jay can test each step without a laptop |
 | 1 | Strong blue theme (`#117aca`) with a white sheet | Jay's choice; the first, paler blue looked purple |
 | 1 | The open tab is kept in the page address | A refresh or bookmark returns to the same calculator |
+| 2 | Results update as you type | Easier to see what each number changes |
+| 2 | Limits: 25% rate, 60 years, $10 million to start, $100,000 a month | Catches typing mistakes and keeps results accurate to the cent |
+| 2 | Results disappear while an input is invalid | Old results can't be mistaken for new ones |
+| 2 | Ruled lines only on tables and unfinished tabs | Lines behind form fields were hard to read |
