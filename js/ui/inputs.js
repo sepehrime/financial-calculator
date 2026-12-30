@@ -16,10 +16,14 @@ export function parseNumber(text) {
   return null;
 }
 
-/** An amount in dollars and cents, from 0 up to a maximum. */
-export function readMoney(text, { max }) {
+/** An amount in dollars and cents, between a minimum (0 unless given) and a maximum. */
+export function readMoney(text, { min = 0, max }) {
   const value = parseNumber(text.trim().replace(/^\$/, ""));
-  if (value === null) return { error: "Enter an amount like 2500 or 2,500.00. Use 0 for none." };
+  if (value === null) {
+    const zeroHint = min === 0 ? " Use 0 for none." : "";
+    return { error: `Enter an amount like 2500 or 2,500.00.${zeroHint}` };
+  }
+  if (value < min) return { error: `Enter ${formatMoney(min)} or more.` };
   if (value > max) return { error: `Enter ${formatMoney(max)} or less.` };
   return { value: Math.round(value * 100) / 100 };
 }

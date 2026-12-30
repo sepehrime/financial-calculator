@@ -4,7 +4,7 @@
 
 **Pace:** one step per day, or faster or slower as you like. Each step leaves you with something that works.
 
-**Current step:** Step 3, not started
+**Current step:** Step 4, not started
 
 ## How each step ends
 
@@ -81,17 +81,17 @@ After the commit:
 
 **You will learn:** why early payments are mostly interest.
 
-- [ ] Monthly payment from amount, rate and term
-- [ ] Full payment schedule showing interest, principal and balance
-- [ ] Total interest over the loan
-- [ ] Optional extra monthly payment, showing time and interest saved
-- [ ] Tests, including that the balance ends at exactly $0
+- [x] Monthly payment from amount, rate and term
+- [x] Full payment schedule showing interest, principal and balance
+- [x] Total interest over the loan
+- [x] Optional extra monthly payment, showing time and interest saved
+- [x] Tests, including that the balance ends at exactly $0
 
 **Try it:** $200,000 at 6% for 30 years gives $1,199.10 a month.
 
-- [ ] Explained
-- [ ] Approved
-- [ ] Committed: `Step 3: Add loan and mortgage calculator`
+- [x] Explained
+- [x] Approved
+- [x] Committed: `Step 3: Add loan and mortgage calculator`
 
 ## Step 4: Credit card payoff
 
@@ -186,3 +186,7 @@ Not part of the 7 steps. New ideas go here so the current step stays small.
 | 2 | Limits: 25% rate, 60 years, $10 million to start, $100,000 a month | Catches typing mistakes and keeps results accurate to the cent |
 | 2 | Results disappear while an input is invalid | Old results can't be mistaken for new ones |
 | 2 | Ruled lines only on tables and unfinished tabs | Lines behind form fields were hard to read |
+| 3 | Schedule shown by year, with a switch to every month | 360 rows is a lot to scroll through, but every payment is there |
+| 3 | Any extra payment goes to the balance every month, starting with the first | The usual way to pay a loan off early, and easy to compare |
+| 3 | Limits: $100 to $100 million, 40% rate, 50 years | Catches typing mistakes without blocking real loans |
+| 3 | Shared form and table code moved to `js/ui/calculator.js` | Each new calculator reuses it instead of copying it |

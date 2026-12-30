@@ -60,7 +60,7 @@
                 <div><dt>Starting amount</dt><dd data-show="startingAmount"></dd></div>
                 <div><dt>Monthly additions</dt><dd data-show="contributions"></dd></div>
                 <div><dt>Interest earned</dt><dd data-show="interest"></dd></div>
-                <div class="total"><dt>You would have</dt><dd data-show="balance" aria-live="polite"></dd></div>
+                <div class="total"><dt>You would have</dt><dd class="main-result" data-show="balance" aria-live="polite"></dd></div>
               </dl>
             </div>
           </div>
@@ -87,10 +87,77 @@
         <p class="note">Interest is added monthly at one-twelfth of the yearly rate, and your additions go in at the end of each month. The rate stays the same throughout. Taxes, fees and inflation are not included. The numbers shown at first are only an example.</p>
       </section>
 
-      <section class="sheet ruled" role="tabpanel" id="loans" aria-labelledby="tab-loans" tabindex="0" hidden>
+      <section class="sheet" role="tabpanel" id="loans" aria-labelledby="tab-loans" tabindex="0" hidden>
         <h2>Loans and mortgages</h2>
         <p>What will I pay each month, and how much of it is interest?</p>
-        <p class="not-ready">This calculator isn't ready yet.</p>
+
+        <div class="calculator">
+          <form novalidate>
+            <div class="field">
+              <label for="loan-amount">Loan amount ($)</label>
+              <input id="loan-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="200,000" aria-describedby="loan-amount-error">
+              <p class="field-error" id="loan-amount-error"></p>
+            </div>
+            <div class="field">
+              <label for="loan-rate">Yearly interest rate (%)</label>
+              <input id="loan-rate" name="annualRate" type="text" inputmode="decimal" autocomplete="off" value="6" aria-describedby="loan-rate-error">
+              <p class="field-error" id="loan-rate-error"></p>
+            </div>
+            <div class="field">
+              <label for="loan-years">Number of years</label>
+              <input id="loan-years" name="years" type="text" inputmode="numeric" autocomplete="off" value="30" aria-describedby="loan-years-error">
+              <p class="field-error" id="loan-years-error"></p>
+            </div>
+            <div class="field">
+              <label for="loan-extra">Extra paid each month ($)</label>
+              <input id="loan-extra" name="extraPayment" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="loan-extra-error">
+              <p class="field-error" id="loan-extra-error"></p>
+            </div>
+          </form>
+
+          <div>
+            <p data-fix-inputs hidden>Fix the marked fields to see your result.</p>
+            <div data-results>
+              <h3>Required monthly payment</h3>
+              <p class="big-amount" data-show="payment" aria-live="polite"></p>
+              <dl class="sum">
+                <div><dt>Amount borrowed</dt><dd data-show="amount"></dd></div>
+                <div><dt>Total interest</dt><dd data-show="interest"></dd></div>
+                <div class="total"><dt>You pay back</dt><dd data-show="totalPaid"></dd></div>
+              </dl>
+              <p class="takeaway"><span data-show="payoffTime"></span> <span data-show="extraSavings"></span></p>
+            </div>
+          </div>
+
+          <div class="wide" data-results>
+            <div class="table-heading">
+              <h3>Payment schedule</h3>
+              <div>
+                <label for="loan-view">Show by</label>
+                <select id="loan-view" data-schedule-view autocomplete="off">
+                  <option value="year">Year</option>
+                  <option value="month">Month</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Loan payment schedule" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col" data-show="periodHeading"></th>
+                    <th scope="col">Interest</th>
+                    <th scope="col">Principal</th>
+                    <th scope="col">Balance left</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="note">Principal is the part of your payments that reduces the loan. The last payment is <span data-show="lastPayment"></span>, which brings the balance to exactly zero.</p>
+          </div>
+        </div>
+
+        <p class="note">Interest is charged monthly at one-twelfth of the yearly rate, and the rate stays the same throughout. Extra payments go straight to the balance. For a mortgage, property tax, insurance and fees are not included. The numbers shown at first are only an example.</p>
       </section>
 
       <section class="sheet ruled" role="tabpanel" id="credit-card" aria-labelledby="tab-credit-card" tabindex="0" hidden>

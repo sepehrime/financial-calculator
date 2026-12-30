@@ -22,6 +22,12 @@ test("money accepts a dollar sign, rounds to cents and has a maximum", () => {
   assert.ok(readMoney("", { max: 2000 }).error);
 });
 
+test("money can have a minimum", () => {
+  assert.match(readMoney("99", { min: 100, max: 2000 }).error, /\$100\.00 or more/);
+  assert.deepEqual(readMoney("100", { min: 100, max: 2000 }), { value: 100 });
+  assert.doesNotMatch(readMoney("", { min: 100, max: 2000 }).error, /Use 0/);
+});
+
 test("percentages become decimals", () => {
   assert.deepEqual(readPercent("5", { max: 50 }), { value: 0.05 });
   assert.deepEqual(readPercent("5%", { max: 50 }), { value: 0.05 });

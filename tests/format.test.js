@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatMoney, formatPercent } from "../js/ui/format.js";
+import { formatMoney, formatMonths, formatPercent } from "../js/ui/format.js";
 
 test("money has a dollar sign, commas and two decimals", () => {
   assert.equal(formatMoney(1199.1010503), "$1,199.10");
@@ -18,6 +18,13 @@ test("percentages come from decimals and drop unneeded zeros", () => {
   assert.equal(formatPercent(0.065), "6.5%");
   assert.equal(formatPercent(0.06875), "6.88%");
   assert.equal(formatPercent(0), "0%");
+});
+
+test("months become years and months", () => {
+  assert.equal(formatMonths(1), "1 month");
+  assert.equal(formatMonths(12), "1 year");
+  assert.equal(formatMonths(27), "2 years 3 months");
+  assert.equal(formatMonths(360), "30 years");
 });
 
 test("anything that is not a real number is rejected", () => {

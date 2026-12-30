@@ -194,8 +194,42 @@ h1 {
 .sum .total dd {
   border-bottom: 5px double currentColor;
   color: var(--heading);
-  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  font-size: 1.25rem;
   line-height: 1.2;
+}
+
+.sum .total .main-result {
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+}
+
+.sheet .big-amount {
+  margin-bottom: 1rem;
+  color: var(--heading);
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sheet .takeaway {
+  margin-top: 1rem;
+}
+
+.table-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+
+.table-heading select {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--input-border);
+  border-radius: 0.25rem;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
 }
 
 .table-scroll {

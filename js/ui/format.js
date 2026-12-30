@@ -30,3 +30,14 @@ export function formatPercent(decimalRate) {
   requireNumber(decimalRate);
   return percentFormat.format(decimalRate);
 }
+
+/** A length of time: 27 becomes "2 years 3 months" */
+export function formatMonths(totalMonths) {
+  requireNumber(totalMonths);
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? "year" : "years"}`);
+  if (months > 0 || years === 0) parts.push(`${months} ${months === 1 ? "month" : "months"}`);
+  return parts.join(" ");
+}
