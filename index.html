@@ -165,10 +165,70 @@
         <p class="note">Interest is charged monthly at one-twelfth of the yearly rate, and the rate stays the same throughout. Extra payments go straight to the balance. For a mortgage, property tax, insurance and fees are not included. The numbers shown at first are only an example.</p>
       </section>
 
-      <section class="sheet ruled" role="tabpanel" id="credit-card" aria-labelledby="tab-credit-card" tabindex="0" hidden>
+      <section class="sheet" role="tabpanel" id="credit-card" aria-labelledby="tab-credit-card" tabindex="0" hidden>
         <h2>Credit card payoff</h2>
         <p>When will my card be paid off, and what do I save by paying more?</p>
-        <p class="not-ready">This calculator isn't ready yet.</p>
+
+        <div class="calculator">
+          <form novalidate>
+            <div class="field">
+              <label for="card-balance">Card balance ($)</label>
+              <input id="card-balance" name="balance" type="text" inputmode="decimal" autocomplete="off" value="5,000" aria-describedby="card-balance-error">
+              <p class="field-error" id="card-balance-error"></p>
+            </div>
+            <div class="field">
+              <label for="card-rate">Yearly interest rate (%)</label>
+              <input id="card-rate" name="annualRate" type="text" inputmode="decimal" autocomplete="off" value="20" aria-describedby="card-rate-error">
+              <p class="field-error" id="card-rate-error"></p>
+            </div>
+            <div class="field">
+              <label for="card-first">Monthly payment ($)</label>
+              <input id="card-first" name="firstPayment" type="text" inputmode="decimal" autocomplete="off" value="150" aria-describedby="card-first-error">
+              <p class="field-error" id="card-first-error"></p>
+            </div>
+            <div class="field">
+              <label for="card-second">Compare with paying ($)</label>
+              <input id="card-second" name="secondPayment" type="text" inputmode="decimal" autocomplete="off" value="200" aria-describedby="card-second-error">
+              <p class="field-error" id="card-second-error"></p>
+            </div>
+            <div class="field">
+              <label for="card-goal">Or be debt-free in (months)</label>
+              <input id="card-goal" name="goalMonths" type="text" inputmode="numeric" autocomplete="off" value="24" aria-describedby="card-goal-error">
+              <p class="field-error" id="card-goal-error"></p>
+            </div>
+          </form>
+
+          <div>
+            <p data-fix-inputs hidden>Fix the marked fields to see your result.</p>
+            <div data-results>
+              <h3>Compare two payments</h3>
+              <table class="comparison">
+                <thead>
+                  <tr>
+                    <th scope="col">Each month</th>
+                    <th scope="col" data-show="firstPayment"></th>
+                    <th scope="col" data-show="secondPayment"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Paid off in</th><td data-show="firstTime"></td><td data-show="secondTime"></td></tr>
+                  <tr><th scope="row">Interest</th><td data-show="firstInterest"></td><td data-show="secondInterest"></td></tr>
+                  <tr><th scope="row">Total paid</th><td data-show="firstTotalPaid"></td><td data-show="secondTotalPaid"></td></tr>
+                </tbody>
+              </table>
+              <div role="status">
+                <p class="takeaway" data-show="takeaway"></p>
+                <div data-warnings></div>
+              </div>
+
+              <h3 class="next-result" data-show="goalHeading"></h3>
+              <p class="big-amount" data-show="goalPayment" aria-live="polite"></p>
+              <p data-show="goalDetails"></p>
+            </div>
+          </div>
+        </div>
+
+        <p class="note">Interest is charged monthly at one-twelfth of the yearly rate. Many cards charge it daily, so the real cost can be slightly higher. This assumes you make no new purchases, the rate stays the same, and there are no fees. The numbers shown at first are only an example.</p>
       </section>
 
       <section class="sheet ruled" role="tabpanel" id="retirement" aria-labelledby="tab-retirement" tabindex="0" hidden>

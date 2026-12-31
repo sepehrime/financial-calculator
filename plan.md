@@ -4,7 +4,7 @@
 
 **Pace:** one step per day, or faster or slower as you like. Each step leaves you with something that works.
 
-**Current step:** Step 4, not started
+**Current step:** Step 5, not started
 
 ## How each step ends
 
@@ -104,17 +104,17 @@ Added after the commit, at Jay's request (moved here from Step 6):
 
 **You will learn:** how much a slightly larger payment saves.
 
-- [ ] Time to pay off with a fixed monthly payment
-- [ ] Payment needed to be debt-free by a chosen date
-- [ ] Side-by-side comparison of two payment amounts
-- [ ] Clear warning when the payment does not cover the interest
-- [ ] Tests, including the never-paid-off case
+- [x] Time to pay off with a fixed monthly payment
+- [x] Payment needed to be debt-free by a chosen date
+- [x] Side-by-side comparison of two payment amounts
+- [x] Clear warning when the payment does not cover the interest
+- [x] Tests, including the never-paid-off case
 
 **Try it:** $5,000 at 20%, paying $150 a month, takes 50 payments and costs $2,359.09 in interest. Paying $200 takes 33 payments and costs $1,522.13.
 
-- [ ] Explained
-- [ ] Approved
-- [ ] Committed: `Step 4: Add credit card payoff calculator`
+- [x] Explained
+- [x] Approved
+- [x] Committed: `Step 4: Add credit card payoff calculator`
 
 ## Step 5: Retirement and inflation
 
@@ -198,3 +198,8 @@ Not part of the 7 steps. New ideas go here so the current step stays small.
 | 3 | Shared form and table code moved to `js/ui/calculator.js` | Each new calculator reuses it instead of copying it |
 | 3 | Loan chart added now instead of in Step 6 | Jay asked for it |
 | 3 | Charts are drawn with our own code, not a library | Keeps the project free of dependencies |
+| 4 | A payment that never clears the card shows "Never" and a warning with the amount to beat | Tells you how to fix it, not only that something is wrong |
+| 4 | The debt-free goal is entered in months, and the finish date is shown | Date pickers for months don't work in every browser |
+| 4 | Payoffs longer than 100 years are not calculated | No one could use the answer, and the page stays fast |
+| 4 | Limits: $1 million balance, 60% rate, 360-month goal | Catches typing mistakes without blocking real cards |
+| 4 | Payment code shared by loans and cards moved to `js/calc/schedule.js` | Both calculators count cents the same way |

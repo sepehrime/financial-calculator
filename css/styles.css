@@ -213,6 +213,24 @@ h1 {
   line-height: 1.2;
 }
 
+/* Longer words wrap here instead of widening the table */
+.comparison th,
+.comparison td {
+  white-space: normal;
+  vertical-align: baseline;
+}
+
+.sheet .warning {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--error);
+  border-radius: 0.25rem;
+}
+
+.calculator .next-result {
+  margin-top: 2rem;
+}
+
 .sheet .takeaway {
   margin-top: 1rem;
 }

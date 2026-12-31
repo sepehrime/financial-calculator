@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseNumber, readMoney, readPercent, readYears } from "../js/ui/inputs.js";
+import { parseNumber, readMoney, readMonths, readPercent, readYears } from "../js/ui/inputs.js";
 
 test("numbers can have decimals, spaces around them and thousands commas", () => {
   assert.equal(parseNumber(" 2500 "), 2500);
@@ -39,5 +39,12 @@ test("years must be whole and within the limit", () => {
   assert.deepEqual(readYears("10", { max: 60 }), { value: 10 });
   for (const text of ["0", "2.5", "61", "", "ten"]) {
     assert.match(readYears(text, { max: 60 }).error, /1 to 60/);
+  }
+});
+
+test("months must be whole and within the limit", () => {
+  assert.deepEqual(readMonths("24", { max: 360 }), { value: 24 });
+  for (const text of ["0", "1.5", "361", ""]) {
+    assert.match(readMonths(text, { max: 360 }).error, /months from 1 to 360/);
   }
 });

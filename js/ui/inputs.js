@@ -36,11 +36,20 @@ export function readPercent(text, { max }) {
   return { value: value / 100 };
 }
 
-/** A whole number of years, from 1 up to a maximum. */
-export function readYears(text, { max }) {
+function readWholeNumber(text, { max, unit }) {
   const value = parseNumber(text);
   if (value === null || !Number.isInteger(value) || value < 1 || value > max) {
-    return { error: `Enter a whole number of years from 1 to ${max}.` };
+    return { error: `Enter a whole number of ${unit} from 1 to ${max}.` };
   }
   return { value };
+}
+
+/** A whole number of years, from 1 up to a maximum. */
+export function readYears(text, { max }) {
+  return readWholeNumber(text, { max, unit: "years" });
+}
+
+/** A whole number of months, from 1 up to a maximum. */
+export function readMonths(text, { max }) {
+  return readWholeNumber(text, { max, unit: "months" });
 }

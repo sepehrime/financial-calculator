@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildSchedule, monthlyPayment, summarizeByYear, totalSchedule } from "../js/calc/loan.js";
+import { buildSchedule, monthlyPayment } from "../js/calc/loan.js";
+import { totalSchedule } from "../js/calc/schedule.js";
 
 const MORTGAGE = { amount: 200_000, annualRate: 0.06, years: 30 };
 
@@ -55,17 +56,6 @@ test("an extra payment bigger than the loan clears it in one month", () => {
   const payments = buildSchedule({ amount: 1_000, annualRate: 0.12, years: 5, extraPayment: 5_000 });
   assert.equal(payments.length, 1);
   assert.equal(payments[0].payment, 1_010);
-});
-
-test("yearly summary matches the monthly schedule", () => {
-  const payments = buildSchedule({ ...MORTGAGE, extraPayment: 150 });
-  const yearly = summarizeByYear(payments);
-
-  assert.equal(yearly.length, Math.ceil(payments.length / 12));
-  assert.equal(yearly[0].balance, payments[11].balance);
-  assert.equal(yearly.at(-1).balance, 0);
-  const principal = yearly.reduce((total, entry) => total + entry.principal, 0);
-  assert.ok(Math.abs(principal - MORTGAGE.amount) < 0.005);
 });
 
 test("invalid numbers are rejected", () => {

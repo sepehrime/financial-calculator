@@ -1,6 +1,7 @@
 // The Loans tab.
 
-import { buildSchedule, monthlyPayment, summarizeByYear, totalSchedule } from "../calc/loan.js";
+import { buildSchedule, monthlyPayment } from "../calc/loan.js";
+import { summarizeByYear, totalSchedule } from "../calc/schedule.js";
 import { moneyRow, setUpCalculator, showText } from "./calculator.js";
 import { formatMoney, formatMonths } from "./format.js";
 import { createLineChart } from "./line-chart.js";
