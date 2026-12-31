@@ -93,6 +93,13 @@ After the commit:
 - [x] Approved
 - [x] Committed: `Step 3: Add loan and mortgage calculator`
 
+Added after the commit, at Jay's request (moved here from Step 6):
+
+- [x] Loan chart: balance over time, with and without extra payments
+- [x] Explained
+- [x] Approved
+- [x] Committed: `Step 3: Add loan balance chart`
+
 ## Step 4: Credit card payoff
 
 **You will learn:** how much a slightly larger payment saves.
@@ -130,7 +137,6 @@ After the commit:
 **Why now:** all the numbers are tested, so the charts can be trusted.
 
 - [ ] Savings chart: money put in compared with interest
-- [ ] Loan chart: balance over time
 - [ ] Download any table as a CSV file
 - [ ] Remember inputs on this device, with a button to clear them
 - [ ] Light and dark mode
@@ -190,3 +196,5 @@ Not part of the 7 steps. New ideas go here so the current step stays small.
 | 3 | Any extra payment goes to the balance every month, starting with the first | The usual way to pay a loan off early, and easy to compare |
 | 3 | Limits: $100 to $100 million, 40% rate, 50 years | Catches typing mistakes without blocking real loans |
 | 3 | Shared form and table code moved to `js/ui/calculator.js` | Each new calculator reuses it instead of copying it |
+| 3 | Loan chart added now instead of in Step 6 | Jay asked for it |
+| 3 | Charts are drawn with our own code, not a library | Keeps the project free of dependencies |

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatMoney, formatMonths, formatPercent } from "../js/ui/format.js";
+import { formatMoney, formatMoneyShort, formatMonths, formatPercent } from "../js/ui/format.js";
 
 test("money has a dollar sign, commas and two decimals", () => {
   assert.equal(formatMoney(1199.1010503), "$1,199.10");
@@ -18,6 +18,13 @@ test("percentages come from decimals and drop unneeded zeros", () => {
   assert.equal(formatPercent(0.065), "6.5%");
   assert.equal(formatPercent(0.06875), "6.88%");
   assert.equal(formatPercent(0), "0%");
+});
+
+test("short money fits on a chart axis", () => {
+  assert.equal(formatMoneyShort(0), "$0");
+  assert.equal(formatMoneyShort(150_000), "$150K");
+  assert.equal(formatMoneyShort(2_500), "$2.5K");
+  assert.equal(formatMoneyShort(100_000_000), "$100M");
 });
 
 test("months become years and months", () => {

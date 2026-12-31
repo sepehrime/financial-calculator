@@ -6,6 +6,14 @@ const moneyFormat = new Intl.NumberFormat("en-US", {
   signDisplay: "negative", // avoids "-$0.00" when a tiny negative rounds to zero
 });
 
+const shortMoneyFormat = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  minimumFractionDigits: 0, // without this, some versions show "$0.0"
+  maximumFractionDigits: 1,
+});
+
 const percentFormat = new Intl.NumberFormat("en-US", {
   style: "percent",
   maximumFractionDigits: 2,
@@ -23,6 +31,12 @@ function requireNumber(value) {
 export function formatMoney(amount) {
   requireNumber(amount);
   return moneyFormat.format(amount);
+}
+
+/** For chart axes, where space is tight: 150000 becomes "$150K" */
+export function formatMoneyShort(amount) {
+  requireNumber(amount);
+  return shortMoneyFormat.format(amount);
 }
 
 /** Takes a decimal rate: 0.065 becomes "6.5%" */

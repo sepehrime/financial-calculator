@@ -3,6 +3,7 @@
 import { buildSchedule, monthlyPayment, summarizeByYear, totalSchedule } from "../calc/loan.js";
 import { moneyRow, setUpCalculator, showText } from "./calculator.js";
 import { formatMoney, formatMonths } from "./format.js";
+import { createLineChart } from "./line-chart.js";
 import { readMoney, readPercent, readYears } from "./inputs.js";
 
 const FIELDS = {
@@ -22,6 +23,26 @@ function describeSavings(extraPayment, original, withExtra) {
   return `Paying ${extra} extra each month clears the loan ${formatMonths(monthsSaved)} sooner and saves ${interestSaved} in interest.`;
 }
 
+/** The balance today, then after each payment. */
+const balances = (amount, payments) => [amount, ...payments.map((entry) => entry.balance)];
+
+function chartFor({ amount, extraPayment }, originalPayments, payments) {
+  const duration = formatMonths(payments.length);
+  if (extraPayment === 0) {
+    return {
+      description: `Line chart of the loan balance, falling from ${formatMoney(amount)} to zero in ${duration}. Use the arrow keys to read values.`,
+      series: [{ name: "left to pay", className: "chart-main", values: balances(amount, payments) }],
+    };
+  }
+  return {
+    description: `Line chart of the loan balance. With the extra payment it reaches zero in ${duration}, compared with ${formatMonths(originalPayments.length)} without it. Use the arrow keys to read values.`,
+    series: [
+      { name: "with extra payments", className: "chart-main", values: balances(amount, payments) },
+      { name: "without extra", className: "chart-comparison", values: balances(amount, originalPayments) },
+    ],
+  };
+}
+
 function scheduleRows(payments, view) {
   if (view === "month") {
     return payments.map(({ month, interest, principal, balance }) =>
@@ -35,6 +56,7 @@ function scheduleRows(payments, view) {
 
 export function setUpLoans(panel) {
   const viewSelect = panel.querySelector("[data-schedule-view]");
+  const drawChart = createLineChart(panel.querySelector("[data-chart]"));
   let payments = [];
 
   function showSchedule() {
@@ -44,7 +66,8 @@ export function setUpLoans(panel) {
 
   setUpCalculator(panel, FIELDS, (values) => {
     const required = monthlyPayment(values.amount, values.annualRate, values.years);
-    const original = totalSchedule(buildSchedule({ ...values, extraPayment: 0 }));
+    const originalPayments = buildSchedule({ ...values, extraPayment: 0 });
+    const original = totalSchedule(originalPayments);
     payments = buildSchedule(values);
     const totals = totalSchedule(payments);
 
@@ -55,6 +78,7 @@ export function setUpLoans(panel) {
     showText(panel, "payoffTime", `Paid off in ${formatMonths(totals.months)}.`);
     showText(panel, "extraSavings", describeSavings(values.extraPayment, original, totals));
     showText(panel, "lastPayment", formatMoney(payments.at(-1).payment));
+    drawChart(chartFor(values, originalPayments, payments));
     showSchedule();
   });
 

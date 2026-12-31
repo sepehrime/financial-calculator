@@ -12,6 +12,9 @@
   --heading: #0a5590;
   --input-border: #6b7f90;
   --error: #b3261e;
+  --chart-main: #117aca;
+  --chart-comparison: #c2570c;
+  --chart-grid: #dde5ec;
   --focus: #ffd84d; /* yellow, so it stands out against the blue */
   --focus-on-sheet: #117aca;
   --row: 2rem; /* spacing of the ruled lines; text sits on the same grid */
@@ -212,6 +215,94 @@ h1 {
 
 .sheet .takeaway {
   margin-top: 1rem;
+}
+
+.chart-main {
+  --series: var(--chart-main);
+}
+
+.chart-comparison {
+  --series: var(--chart-comparison);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.chart-legend[hidden] {
+  display: none;
+}
+
+/* A short piece of the line, to show which is which */
+.chart-key {
+  display: inline-block;
+  width: 1.25rem;
+  height: 3px;
+  margin-right: 0.5rem;
+  background: var(--series);
+  vertical-align: middle;
+}
+
+.chart-plot {
+  position: relative;
+  touch-action: pan-y; /* sliding sideways reads values, up and down still scrolls */
+}
+
+.chart-plot svg {
+  display: block;
+}
+
+.chart-plot text {
+  fill: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.chart-grid {
+  stroke: var(--chart-grid);
+}
+
+.chart-crosshair {
+  stroke: var(--ink-soft);
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-dot {
+  fill: var(--series);
+  stroke: var(--sheet);
+  stroke-width: 2;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--input-border);
+  border-radius: 0.25rem;
+  background: var(--sheet);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart-tooltip.above {
+  top: auto;
+  bottom: 100%;
+  width: 100%;
+}
+
+/* Tall enough to cover the heading and legend completely, not cut through them */
+.chart-legend:not([hidden]) + .chart-plot .above {
+  min-height: 6.25rem;
 }
 
 .table-heading {
