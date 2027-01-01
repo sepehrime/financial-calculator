@@ -1,4 +1,4 @@
-/* Look: a sheet of blue-ruled accounting paper behind index tabs. */
+/* Look: a white sheet of accounting paper behind index tabs. */
 
 :root {
   --desk: #117aca;
@@ -17,7 +17,7 @@
   --chart-grid: #dde5ec;
   --focus: #ffd84d; /* yellow, so it stands out against the blue */
   --focus-on-sheet: #117aca;
-  --row: 2rem; /* spacing of the ruled lines; text sits on the same grid */
+  --row: 2rem; /* basic vertical spacing */
 }
 
 * {
@@ -91,15 +91,6 @@ h1 {
   color: var(--ink);
 }
 
-/* Blank ruled paper, for calculators that aren't built yet */
-.ruled {
-  background-image: repeating-linear-gradient(
-    transparent 0 calc(var(--row) - 1px),
-    var(--rule) calc(var(--row) - 1px) var(--row)
-  );
-  line-height: var(--row);
-}
-
 .sheet[hidden] {
   display: none;
 }
@@ -113,11 +104,6 @@ h1 {
 
 .sheet p {
   margin: 0;
-}
-
-.sheet .not-ready {
-  margin-top: var(--row);
-  color: var(--ink-soft);
 }
 
 .calculator {
@@ -413,5 +399,11 @@ thead th {
   th,
   td {
     padding-inline: 0.25rem 0;
+  }
+
+  /* Long headings wrap, so the money columns fit without scrolling */
+  thead th {
+    white-space: normal;
+    vertical-align: bottom;
   }
 }

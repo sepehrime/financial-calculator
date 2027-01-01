@@ -53,3 +53,12 @@ export function readYears(text, { max }) {
 export function readMonths(text, { max }) {
   return readWholeNumber(text, { max, unit: "months" });
 }
+
+/** An age in whole years, between a minimum and a maximum. */
+export function readAge(text, { min, max }) {
+  const value = parseNumber(text);
+  if (value === null || !Number.isInteger(value) || value < min || value > max) {
+    return { error: `Enter an age from ${min} to ${max}, in whole years.` };
+  }
+  return { value };
+}

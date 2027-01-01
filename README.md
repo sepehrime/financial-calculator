@@ -4,7 +4,7 @@ A web page for working out savings growth, loan payments, credit card payoff and
 
 **Try it:** <https://sepehrime.github.io/financial-calculator/>
 
-**Status:** in progress. The savings, loan and credit card calculators work, and retirement is next. See [plan.md](plan.md).
+**Status:** in progress. All four calculators work. Charts, downloads and final checks come next. See [plan.md](plan.md).
 
 ## Run it
 

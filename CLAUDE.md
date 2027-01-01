@@ -81,7 +81,7 @@ Reference values:
 | $500 at each month end, 7%, 30 years | $609,985.50 |
 | $200,000 loan, 6%, 30 years, monthly payment | $1,199.10 |
 | $5,000 card at 20%, paying $150 a month | 50 payments, $2,359.09 interest, last payment $9.09 |
-| $16,470.09 after 10 years of 3% inflation, in today's money | $12,255.30 |
+| The first result above (before rounding) after 10 years of 3% inflation, in today's money | $12,255.30 |
 
 Never change an expected value just to make a test pass. Find out which side is wrong and tell the owner.
 

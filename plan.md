@@ -4,7 +4,7 @@
 
 **Pace:** one step per day, or faster or slower as you like. Each step leaves you with something that works.
 
-**Current step:** Step 5, not started
+**Current step:** Step 6, not started
 
 ## How each step ends
 
@@ -120,17 +120,17 @@ Added after the commit, at Jay's request (moved here from Step 6):
 
 **You will learn:** the difference between a future amount and what it will buy.
 
-- [ ] Projected savings at retirement, reusing the Step 2 math
-- [ ] The same amount in today's money
-- [ ] Monthly savings needed to reach a goal
-- [ ] Every assumption visible and editable
-- [ ] Tests
+- [x] Projected savings at retirement, reusing the Step 2 math
+- [x] The same amount in today's money
+- [x] Monthly savings needed to reach a goal
+- [x] Every assumption visible and editable
+- [x] Tests
 
-**Try it:** $16,470.09 in 10 years, with 3% inflation, is worth $12,255.30 today.
+**Try it:** $10,000 saved at 5% for 10 years, with nothing added, grows to $16,470.09. With 3% inflation, that is worth $12,255.30 today.
 
-- [ ] Explained
-- [ ] Approved
-- [ ] Committed: `Step 5: Add retirement calculator`
+- [x] Explained
+- [x] Approved
+- [x] Committed: `Step 5: Add retirement calculator`
 
 ## Step 6: Charts and convenience
 
@@ -203,3 +203,7 @@ Not part of the 7 steps. New ideas go here so the current step stays small.
 | 4 | Payoffs longer than 100 years are not calculated | No one could use the answer, and the page stays fast |
 | 4 | Limits: $1 million balance, 60% rate, 360-month goal | Catches typing mistakes without blocking real cards |
 | 4 | Payment code shared by loans and cards moved to `js/calc/schedule.js` | Both calculators count cents the same way |
+| 5 | Starting values: 6% return, 3% inflation | Round numbers to edit, labeled as an example and not a forecast |
+| 5 | The goal is entered in today's money | Easier to picture than prices decades from now |
+| 5 | Monthly additions don't rise with inflation | Keeps it simple, and the page says so |
+| 5 | Limits: 15% return and inflation, ages 16 to 90 | Long time spans make high rates unrealistic |

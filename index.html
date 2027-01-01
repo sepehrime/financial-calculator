@@ -231,10 +231,90 @@
         <p class="note">Interest is charged monthly at one-twelfth of the yearly rate. Many cards charge it daily, so the real cost can be slightly higher. This assumes you make no new purchases, the rate stays the same, and there are no fees. The numbers shown at first are only an example.</p>
       </section>
 
-      <section class="sheet ruled" role="tabpanel" id="retirement" aria-labelledby="tab-retirement" tabindex="0" hidden>
+      <section class="sheet" role="tabpanel" id="retirement" aria-labelledby="tab-retirement" tabindex="0" hidden>
         <h2>Retirement</h2>
         <p>How much could I have when I retire, and what will it buy in today's money?</p>
-        <p class="not-ready">This calculator isn't ready yet.</p>
+
+        <div class="calculator">
+          <form novalidate>
+            <div class="field">
+              <label for="retire-current-age">Your age now</label>
+              <input id="retire-current-age" name="currentAge" type="text" inputmode="numeric" autocomplete="off" value="35" aria-describedby="retire-current-age-error">
+              <p class="field-error" id="retire-current-age-error"></p>
+            </div>
+            <div class="field">
+              <label for="retire-retirement-age">Age when you retire</label>
+              <input id="retire-retirement-age" name="retirementAge" type="text" inputmode="numeric" autocomplete="off" value="65" aria-describedby="retire-retirement-age-error">
+              <p class="field-error" id="retire-retirement-age-error"></p>
+            </div>
+            <div class="field">
+              <label for="retire-starting-amount">Saved so far ($)</label>
+              <input id="retire-starting-amount" name="startingAmount" type="text" inputmode="decimal" autocomplete="off" value="25,000" aria-describedby="retire-starting-amount-error">
+              <p class="field-error" id="retire-starting-amount-error"></p>
+            </div>
+            <div class="field">
+              <label for="retire-monthly-contribution">Added each month ($)</label>
+              <input id="retire-monthly-contribution" name="monthlyContribution" type="text" inputmode="decimal" autocomplete="off" value="500" aria-describedby="retire-monthly-contribution-error">
+              <p class="field-error" id="retire-monthly-contribution-error"></p>
+            </div>
+            <div class="field">
+              <label for="retire-annual-rate">Yearly return (%)</label>
+              <input id="retire-annual-rate" name="annualRate" type="text" inputmode="decimal" autocomplete="off" value="6" aria-describedby="retire-annual-rate-error">
+              <p class="field-error" id="retire-annual-rate-error"></p>
+            </div>
+            <div class="field">
+              <label for="retire-inflation">Yearly inflation (%)</label>
+              <input id="retire-inflation" name="inflation" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="retire-inflation-error">
+              <p class="field-error" id="retire-inflation-error"></p>
+            </div>
+            <div class="field">
+              <label for="retire-goal">Goal, in today's money ($)</label>
+              <input id="retire-goal" name="goal" type="text" inputmode="decimal" autocomplete="off" value="500,000" aria-describedby="retire-goal-error">
+              <p class="field-error" id="retire-goal-error"></p>
+            </div>
+          </form>
+
+          <div>
+            <p data-fix-inputs hidden>Fix the marked fields to see your result.</p>
+            <div data-results>
+              <h3 data-show="heading"></h3>
+              <dl class="sum">
+                <div><dt>Saved so far</dt><dd data-show="startingAmount"></dd></div>
+                <div><dt>Monthly additions</dt><dd data-show="contributions"></dd></div>
+                <div><dt>Growth</dt><dd data-show="interest"></dd></div>
+                <div class="total"><dt>You could have</dt><dd data-show="balance"></dd></div>
+              </dl>
+
+              <h3 class="next-result">What that would buy in today's money</h3>
+              <p class="big-amount" data-show="todaysMoney" aria-live="polite"></p>
+              <p data-show="priceIncrease"></p>
+
+              <h3 class="next-result" data-show="goalHeading"></h3>
+              <p class="big-amount" data-show="goalPayment"></p>
+              <p data-show="goalDetails"></p>
+            </div>
+          </div>
+
+          <div class="wide" data-results>
+            <h3>Year by year</h3>
+            <div class="table-scroll" role="region" aria-label="Retirement savings by age" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Age</th>
+                    <th scope="col">You put in</th>
+                    <th scope="col">Balance</th>
+                    <th scope="col">Today's money</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="note">All amounts are running totals.</p>
+          </div>
+        </div>
+
+        <p class="note">The return is added monthly at one-twelfth of the yearly rate, and prices rise once a year. Both rates stay the same throughout, but real returns and inflation go up and down, and savings can lose value. The amount you add each month does not rise with inflation. Taxes, fees, pensions and government benefits are not included. The numbers shown at first are only an example, not a forecast.</p>
       </section>
     </main>
 

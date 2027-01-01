@@ -8,7 +8,7 @@ function showFieldError(input, message = "") {
 }
 
 /** All the form's values, or null if any field needs fixing. */
-function readForm(form, fields) {
+function readForm(form, fields, checkTogether) {
   const values = {};
   let hasError = false;
 
@@ -20,7 +20,12 @@ function readForm(form, fields) {
     values[name] = value;
   }
 
-  return hasError ? null : values;
+  if (hasError) return null;
+
+  // Each field is fine by itself. Now check the ones that depend on each other.
+  const errors = Object.entries(checkTogether(values));
+  for (const [name, message] of errors) showFieldError(form.elements[name], message);
+  return errors.length > 0 ? null : values;
 }
 
 /** Puts text into the element marked data-show="name". */
@@ -47,14 +52,16 @@ export function moneyRow(label, amounts) {
 /**
  * Runs showResults(values) now and after every change.
  * `fields` maps each input's name to the function that reads it.
+ * `checkTogether(values)` can return errors, by input name, for fields that
+ * only make sense in combination.
  */
-export function setUpCalculator(panel, fields, showResults) {
+export function setUpCalculator(panel, fields, showResults, checkTogether = () => ({})) {
   const form = panel.querySelector("form");
   const results = panel.querySelectorAll("[data-results]");
   const fixInputs = panel.querySelector("[data-fix-inputs]");
 
   function update() {
-    const values = readForm(form, fields);
+    const values = readForm(form, fields, checkTogether);
 
     // Hide old results, so they are never mistaken for the new inputs.
     for (const element of results) element.hidden = values === null;
